@@ -1,5 +1,18 @@
 # Changelog — Axxon Dataverse Agent
 
+## v0.13.3 (2026-11-30)
+
+- **Referencias empaquetadas (AB#45558).** Lo que se instala de un plugin es solo su carpeta
+  `plugins/<plugin>/`: las rutas a `docs/` de la raíz del repo o a ADR de otro repo no existían en
+  la máquina del consultor. Ahora las skills apuntan a copias dentro del plugin.
+- Nuevo `references/ado-contract.md` (copia generada del contrato ADO) y
+  `references/decisiones-arquitectura.md` (resumen de ADR-004 y ADR-005). `axxon-orchestrator`, el
+  validador y los agentes `delivery-manager`, `deploy-manager`, `sprint0-analyst` y
+  `strategize-analyst` apuntan ahí.
+- Repo: `docs/prerequisites-ado-mcp-server.md` v2 (MCP local por stdio con `-a azcli`; sin PAT),
+  `docs/referencias-compartidas.md` (regla y mapa de copias) y `scripts/sync_referencias.py`
+  (regenera o verifica con `--check` las copias en los 5 plugins).
+
 ## v0.13.2 (2026-11-06)
 
 - **Descripciones de los 5 subagentes acortadas:** de 4.084 a 1.559 caracteres en total

@@ -93,7 +93,7 @@ def parse_project_context(text: str) -> dict:
             m = re.search(rf"^[ \t]*-[ \t]*{label}:[ \t]*(.*)$", wiki_section.group(1), re.MULTILINE)
             data["adr_wiki"][field] = m.group(1).strip() if m else None
 
-    # Opcional — roles del equipo (flujo entre roles, docs/ado-contract.md).
+    # Opcional — roles del equipo (flujo entre roles, references/ado-contract.md del plugin).
     team_section = re.search(r"## Equipo\n(.*?)(?=\n## |\Z)", text, re.DOTALL)
     if team_section:
         data["equipo"] = [

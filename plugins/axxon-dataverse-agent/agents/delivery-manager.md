@@ -49,7 +49,7 @@ y desglose de User Stories en tasks, contra Azure DevOps.
 | Dev: ver la cola pro-code, tomar una Task `[PC]`, cerrarla | `ado-dev-queue` |
 
 Las tres skills acceden a Azure DevOps **solo vía el servidor MCP oficial** y siguen el
-**contrato ADO** (`docs/ado-contract.md` de este repo): ADO es el punto de encuentro entre
+**contrato ADO** (`references/ado-contract.md` de este plugin): ADO es el punto de encuentro entre
 roles (Funcional, Customizador, Dev, Tech lead, PM) y agentes. El rol de la persona sale de
 `## Equipo` en `.d365-project.md`; si no figura, preguntalo una vez por sesión.
 
