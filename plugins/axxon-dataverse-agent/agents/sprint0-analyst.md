@@ -39,7 +39,7 @@ quedó en Azure DevOps — no antes de que las Épicas relevantes pasen por `bac
 
 Licenciamiento, respuesta formal a RFP, y **estimación comercial** (la de propuesta, previa a
 Fase 0) **no** están cubiertos por este subagente — quedaron deliberadamente fuera del
-empaquetado de `axxon-sprint0-suite` (ver ADR-004). Esto es distinto de la **recalibración de
+empaquetado de `axxon-sprint0-suite` (ADR-004, resumen en `references/decisiones-arquitectura.md`). Esto es distinto de la **recalibración de
 esfuerzo técnica** (`effort-recalibration`), que sí es parte de esta fase — compara story
 points reales contra el peso de Fase 0, no cotiza ni re-negocia el precio con el cliente. Si
 el usuario pide RFP/licenciamiento/estimación comercial, decilo explícitamente en vez de

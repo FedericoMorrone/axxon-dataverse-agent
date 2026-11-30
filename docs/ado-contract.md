@@ -1,6 +1,6 @@
 # Contrato ADO — coordinación entre agentes y roles
 
-**Versión:** 1.0 · **Fecha:** 2026-11-04 · **Decisión:** ADR-005 (este repo)
+**Versión:** 1.0 · **Fecha:** 2026-11-04 · **Decisión:** ADR-005 de `axxon-dataverse-agent`
 
 Los agentes de Axxon **no se hablan entre sí**: se coordinan a través del Azure DevOps del
 proyecto. Este documento es la **única fuente de verdad** de qué escribe y qué lee cada agente

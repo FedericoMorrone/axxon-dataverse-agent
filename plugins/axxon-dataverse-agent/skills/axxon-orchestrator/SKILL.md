@@ -39,13 +39,14 @@ RFP, estim.)    BPC)            Dataverse + ALM
 | `delivery-manager` | Fase 2 · Implement (en paralelo) | Daily, standup, sprint, desglose de User Stories en tasks |
 | `deploy-manager` | Fase 3 · Deploy | Preparar promoción a TEST/PROD, deployment checklist, seguimiento de cutover/hypercare |
 
-> **Fase 4 (Operate)** no está agentizada — decisión explícita, no un olvido (ver ADR-004).
+> **Fase 4 (Operate)** no está agentizada — decisión explícita, no un olvido (ADR-004, resumen en
+> `../../references/decisiones-arquitectura.md`).
 
 > **Fase 0** no es "Strategize" en el sentido literal de Microsoft (business case pre-contrato)
 > — es la transición Ventas → Operaciones, ya con la propuesta aprobada. El nombre se mantuvo
 > por decisión del arquitecto. RFP, licenciamiento, y estimación comercial (lo que sí sería
 > Strategize en sentido estricto) quedan explícitamente fuera del alcance de este supraagente
-> — son preventa (ver ADR-004).
+> — son preventa (ADR-004, resumen en `../../references/decisiones-arquitectura.md`).
 
 ---
 
@@ -125,7 +126,7 @@ otro. Cada fase con su propio archivo elimina ese riesgo — concurrencia segura
 
 La sección `## Equipo` es **opcional** (el validador avisa si falta, sin bloquear): define el
 rol de cada persona para el flujo entre roles con ADO como pivot (ver
-`docs/ado-contract.md`). Si la persona que usa el agente no está listada, el agente pregunta
+`../../references/ado-contract.md`). Si la persona que usa el agente no está listada, el agente pregunta
 su rol una vez por sesión.
 
 La sección `## Wiki de ADRs` es **opcional** para el handoff (el validador avisa si falta, pero
@@ -195,7 +196,7 @@ la fase activa de la conversación actual por eso.
 - **Strategize → Plan**: `strategize-analyst` cierra con el Kickoff Brief aceptado (documento
   de transición Ventas → Operaciones). `sprint0-analyst` lo toma como contexto de entrada, no
   repite el trabajo — nota: RFP/licenciamiento/estimación comercial NO forman parte de esta
-  fase, son preventa fuera del alcance de este supraagente (ver ADR-004).
+  fase, son preventa fuera del alcance de este supraagente (ADR-004, ver `../../references/decisiones-arquitectura.md`).
 - **Plan → Implement**: `sprint0-analyst` cierra con requerimientos consolidados y mapeados
   contra el BPC. `dataverse-builder`/`delivery-manager` los toman como input.
 - **Implement → Deploy**: cuando `dataverse-builder` tiene la solución versionada y lista,
