@@ -54,7 +54,7 @@ def is_nonempty(value: str | None) -> bool:
 def parse_project_context(text: str) -> dict:
     """Parser simple orientado al schema definido en axxon-orchestrator/SKILL.md — no es un
     parser de Markdown genérico, asume la estructura de secciones/bullets documentada ahí."""
-    data: dict = {"dataverse": {}, "ado": {}, "azure_subscriptions": [], "prefix": None, "adr_wiki": None, "equipo": None}
+    data: dict = {"dataverse": {}, "ado": {}, "azure_subscriptions": [], "prefix": None, "adr_wiki": None, "equipo": None, "ruta_documental": None}
 
     dataverse_section = re.search(r"## Dataverse\n(.*?)(?=\n## |\Z)", text, re.DOTALL)
     if dataverse_section:
@@ -102,6 +102,12 @@ def parse_project_context(text: str) -> dict:
             if line.strip().startswith("-") and not line.strip()[1:].strip().startswith("(")
         ]
 
+    # Opcional — ubicación de la documentación de referencia (la pide el orquestador al inicio).
+    docs_section = re.search(r"## Ruta documental\n(.*?)(?=\n## |\Z)", text, re.DOTALL)
+    if docs_section:
+        m = re.search(r"^[ \t]*-[ \t]*Propuestas técnicas:[ \t]*(.*)$", docs_section.group(1), re.MULTILINE)
+        data["ruta_documental"] = {"propuestas": m.group(1).strip() if m else None}
+
     return data
 
 
@@ -147,6 +153,23 @@ def check_team(data: dict) -> tuple[list[str], list[str]]:
                     f"(válidos: Funcional, Customizador, Dev, Tech lead, PM)."
                 )
     return errors, []
+
+
+def check_ruta_documental(data: dict) -> tuple[list[str], list[str]]:
+    """Sección opcional `## Ruta documental`. Ausente → aviso. `N/A` → declarado sin librería.
+    Presente → `- Propuestas técnicas:` con una ruta local o una URL (no se verifica el acceso)."""
+    docs = data.get("ruta_documental")
+    if docs is None:
+        return [], ["Ruta documental: sección ausente (opcional) — el orquestador la pide al inicio; "
+                    "sin ella, d365-requirements-analyst omite el Paso 6 (librería de propuestas técnicas)."]
+    valor = docs.get("propuestas")
+    if not is_nonempty(valor):
+        return ["Ruta documental — Propuestas técnicas: falta o está vacío (usá N/A si no hay librería)."], []
+    if valor.strip().upper() == "N/A":
+        return [], ["Ruta documental — Propuestas técnicas: N/A — el Paso 6 de d365-requirements-analyst se omite."]
+    if not (valor.startswith(("http://", "https://")) or re.match(r"^([A-Za-z]:[\\/]|[\\/]|~|\.)", valor)):
+        return [f"Ruta documental — Propuestas técnicas: '{valor}' no parece una ruta ni una URL."], []
+    return [], []
 
 
 def check_adr_wiki(data: dict) -> tuple[list[str], list[str]]:
@@ -233,6 +256,9 @@ def main() -> int:
     proc_errors, proc_warnings = check_process(data)
     errors += proc_errors
     warnings += proc_warnings
+    docs_errors, docs_warnings = check_ruta_documental(data)
+    errors += docs_errors
+    warnings += docs_warnings
     warnings += check_dev_only(data)
 
     for w in warnings:

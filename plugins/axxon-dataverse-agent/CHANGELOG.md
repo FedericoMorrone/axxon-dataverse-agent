@@ -1,5 +1,14 @@
 # Changelog — Axxon Dataverse Agent
 
+## v0.13.5 (2026-12-02)
+
+- **`.d365-project.md` suma `## Ruta documental` (AB#45563).** El orquestador la pide **al inicio** del
+  uso del agente en el proyecto (una vez): ubicación de la librería de propuestas técnicas (carpeta
+  local sincronizada o URL de SharePoint/OneDrive), o `N/A`. La usa el Paso 6 de
+  `d365-requirements-analyst`.
+- `validate_project_context.py`: la sección es opcional (aviso si falta o si es `N/A`); si está, la
+  ruta no puede estar vacía y tiene que parecer una ruta o una URL.
+
 ## v0.13.4 (2026-12-02)
 
 - **`sprint0-analyst` recupera la exclusión de preventa (AB#45564).** Al acortar la descripción en
