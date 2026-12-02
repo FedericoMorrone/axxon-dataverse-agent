@@ -112,6 +112,7 @@ otro. Cada fase con su propio archivo elimina ese riesgo — concurrencia segura
 ## Azure — suscripciones
 - {propósito, ej. "MCP Server / integraciones"}: {subscription id o nombre} ({resource group si aplica})
 - (una línea por suscripción, si hay más de una con propósito distinto)
+- (o una sola línea `- N/A` si el proyecto no usa Azure)
 
 ## Publisher prefix
 - axx_
@@ -162,8 +163,10 @@ python skills/axxon-orchestrator/scripts/validate_project_context.py .d365-proje
 Valida que las URLs de Dataverse tengan forma de URL, que ningún campo esté vacío, y que el
 publisher prefix sea `axx_` (si no lo es, no lo corrijas solo — confirmá con el usuario si es
 intencional). TEST y PROD aceptan `N/A` (**modo solo DEV**, para sandboxes o pruebas): el
-script lo informa como aviso y la promoción a ese ambiente queda bloqueada. Nunca cargues
-URLs ficticias para pasar la validación.
+script lo informa como aviso y la promoción a ese ambiente queda bloqueada. Si el proyecto no
+usa Azure, `## Azure — suscripciones` lleva una sola línea `- N/A`: también es un aviso, y deja
+sin uso `azure-function-builder` y el MCP Server propio. Nunca cargues URLs ni suscripciones
+ficticias para pasar la validación.
 
 Este archivo es **el único contexto del proyecto** también para el plugin Axxon Dataverse
 Architect usado sin el supraagente (reemplaza al `.d365-session.md` de versiones

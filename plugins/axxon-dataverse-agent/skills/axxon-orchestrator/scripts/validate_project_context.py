@@ -38,6 +38,23 @@ def is_not_applicable(value: str | None) -> bool:
     return bool(value) and value.strip().upper() in ("N/A", "NA")
 
 
+def is_subscription_na(entry: str | None) -> bool:
+    """`- N/A` (o `- {propósito}: N/A`) declara que el proyecto no usa Azure."""
+    if not entry:
+        return False
+    valor = entry.rsplit(":", 1)[-1] if ":" in entry else entry
+    return is_not_applicable(valor)
+
+
+def check_no_azure(data: dict) -> list[str]:
+    """Aviso si se declaró que el proyecto no usa Azure — no es error."""
+    subs = data.get("azure_subscriptions") or []
+    if len(subs) == 1 and is_subscription_na(subs[0]):
+        return ["Azure — suscripciones: N/A — el proyecto no usa Azure. azure-function-builder "
+                "y el MCP Server propio de Axxon (que se despliega en Azure) no se pueden usar."]
+    return []
+
+
 def check_dev_only(data: dict) -> list[str]:
     """Avisos para TEST/PROD declarados N/A — no son errores: bloquean la promoción."""
     na = [env for env in ("TEST", "PROD") if is_not_applicable(data["dataverse"].get(env))]
@@ -207,10 +224,16 @@ def validate(data: dict) -> list[str]:
         if not is_nonempty(data["ado"].get(field)):
             errors.append(f"Azure DevOps — {label}: falta o está vacío.")
 
-    if not data["azure_subscriptions"]:
-        errors.append("Azure — suscripciones: no hay ninguna listada (se necesita al menos una).")
+    subs = data["azure_subscriptions"]
+    if not subs:
+        errors.append("Azure — suscripciones: no hay ninguna listada (se necesita al menos una, "
+                      "o `- N/A` si el proyecto no usa Azure).")
+    elif any(is_subscription_na(s) for s in subs):
+        if len(subs) > 1:
+            errors.append("Azure — suscripciones: `N/A` declara que el proyecto no usa Azure; "
+                          "no se mezcla con suscripciones reales.")
     else:
-        for i, sub in enumerate(data["azure_subscriptions"], 1):
+        for i, sub in enumerate(subs, 1):
             if not is_nonempty(sub):
                 errors.append(f"Azure — suscripción #{i}: entrada vacía.")
 
@@ -260,6 +283,7 @@ def main() -> int:
     errors += docs_errors
     warnings += docs_warnings
     warnings += check_dev_only(data)
+    warnings += check_no_azure(data)
 
     for w in warnings:
         print(f"⚠️  {w}")
