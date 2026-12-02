@@ -1,5 +1,12 @@
 # Changelog — Axxon Dataverse Agent
 
+## v0.13.6 (2026-12-02)
+
+- **Suscripción de Azure `N/A` (AB#45574).** Un proyecto sin Azure declara `- N/A` en
+  `## Azure — suscripciones`: el validador lo informa como aviso (no error) y avisa que
+  `azure-function-builder` y el MCP Server propio no se pueden usar. `N/A` no se mezcla con
+  suscripciones reales. Documentado en el esquema del orquestador.
+
 ## v0.13.5 (2026-12-02)
 
 - **`.d365-project.md` suma `## Ruta documental` (AB#45563).** El orquestador la pide **al inicio** del
