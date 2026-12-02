@@ -64,7 +64,13 @@ al usuario al principio de la conversación si no surge solo del pedido.
    o Deploy?"** (formato corto, sin explayarte).
 3. Una vez identificada, buscá o creá el archivo de log de esa fase (ver estructura abajo) y
    usalo para el resto de la conversación — no vuelvas a preguntar en esa misma conversación.
-4. **Trabajo transversal sin fase SbD** (preparar o verificar el entorno —
+4. **Ruta documental (una vez por proyecto, al inicio):** si `.d365-project.md` no existe o no
+   tiene la sección `## Ruta documental`, preguntá una sola vez dónde está la **librería de
+   propuestas técnicas** de Axxon que aplica a este proyecto (carpeta local sincronizada de
+   OneDrive/SharePoint, o URL del sitio o biblioteca) y guardala ahí. Si no hay o no se sabe,
+   guardá `N/A`: no bloquea nada, solo hace que `d365-requirements-analyst` omita su Paso 6.
+   Es lo único de `.d365-project.md` que se pide antes del handoff Fase 1 → Fase 2.
+5. **Trabajo transversal sin fase SbD** (preparar o verificar el entorno —
    `environment-check`, `dataverse-connect`—, completar o migrar `.d365-project.md`,
    diagnósticos, pruebas de las propias skills): no fuerces una fase. Logueá en
    `.d365-fases/transversal.md` (mismo formato de tabla) y no preguntes la fase.
@@ -117,6 +123,9 @@ otro. Cada fase con su propio archivo elimina ese riesgo — concurrencia segura
 - Wiki: {nombre o id de la wiki de proyecto, ej. ClienteX.wiki}
 - Ruta raíz: /Arquitectura/ADRs
 
+## Ruta documental
+- Propuestas técnicas: {carpeta local sincronizada o URL de SharePoint/OneDrive — o N/A}
+
 ## Equipo
 - {email o display name en ADO}: {Funcional | Customizador | Dev | Tech lead | PM}
 - (una línea por persona; una persona puede tener dos roles separados por coma)
@@ -128,6 +137,11 @@ La sección `## Equipo` es **opcional** (el validador avisa si falta, sin bloque
 rol de cada persona para el flujo entre roles con ADO como pivot (ver
 `../../references/ado-contract.md`). Si la persona que usa el agente no está listada, el agente pregunta
 su rol una vez por sesión.
+
+La sección `## Ruta documental` es **opcional** para el validador (avisa si falta) pero se
+**pide al inicio** del uso del agente en el proyecto (paso 4 de "Al primer pedido"): la usa
+`d365-requirements-analyst` (Paso 6) para validar contra la librería de propuestas técnicas.
+`N/A` declara que no hay librería. El agente lee desde esa ruta, nunca escribe ahí.
 
 La sección `## Wiki de ADRs` es **opcional** para el handoff (el validador avisa si falta, pero
 no bloquea): la usa `adr-recorder` (plugin Axxon Dataverse Architect) para registrar las
