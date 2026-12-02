@@ -32,6 +32,7 @@ COPIAS = {
         ("axxon-dataverse-architect", "axxon-dataverse-architect", "ado-contract.md"),
         ("axxon-delivery-suite", "axxon-delivery-suite", "ado-contract.md"),
         ("axxon-sprint0-suite", "axxon-sprint0-suite", "ado-contract.md"),
+        ("axxon-strategize-suite", "axxon-strategize-suite", "ado-contract.md"),
     ],
     "docs/prerequisites-ado-mcp-server.md": [
         ("axxon-delivery-suite", "axxon-delivery-suite", "ado-mcp-setup.md"),
@@ -76,8 +77,11 @@ def compila(texto: str) -> str | None:
 
 
 def base_repo(raiz: Path, repo: str) -> Path:
-    """El propio axxon-dataverse-agent es el repo de este script (su worktree, si se corre desde uno)."""
-    return REPO_ORIGEN if repo == "axxon-dataverse-agent" else raiz / repo
+    """Dónde está `repo` dentro de `raiz`. Si la raíz es la carpeta del repo de este script, el propio
+    axxon-dataverse-agent es ese repo (su worktree, si se corre desde uno); con otra raíz, `raiz/repo`."""
+    if repo == "axxon-dataverse-agent" and raiz.resolve() == REPO_ORIGEN.parent:
+        return REPO_ORIGEN
+    return raiz / repo
 
 
 def destinos(raiz: Path):

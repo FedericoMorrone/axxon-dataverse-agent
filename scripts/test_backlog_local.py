@@ -81,6 +81,23 @@ class Validar(unittest.TestCase):
         b = ejemplo(); b["proceso"] = "Kanban"
         self.assertTrue(any("proceso" in e for e in bl.validar(b)))
 
+    def test_ado_id_bool_no_es_id(self):  # code-review PR 4603
+        b = ejemplo(); b["epicas"][0].update(estado="publicada", ado_id=True, hash_publicado="sha256:x")
+        self.assertTrue(any("ado_id" in e for e in bl.validar(b)))
+
+    def test_epica_no_puede_quedar_reemplazada(self):  # code-review PR 4603
+        b = ejemplo(); b["epicas"][0]["estado"] = "reemplazada"
+        self.assertTrue(any("estado 'reemplazada'" in e for e in bl.validar(b)))
+
+    def test_reemplaza_texto_da_un_solo_error_claro(self):  # code-review PR 4603
+        b = ejemplo(); b["historias"][1]["reemplaza"] = "US-01"
+        errores = bl.validar(b)
+        self.assertEqual(len(errores), 1); self.assertIn("lista de ids", errores[0])
+
+    def test_reemplaza_solo_candidatas(self):  # code-review PR 4603
+        b = ejemplo(); b["historias"][0]["tipo"] = "real"
+        self.assertTrue(any("no es una candidata" in e for e in bl.validar(b)))
+
     def test_esfuerzo_bool_no_es_numero(self):
         b = ejemplo(); b["historias"][0]["esfuerzo"] = True
         self.assertTrue(any("esfuerzo" in e for e in bl.validar(b)))
@@ -103,6 +120,12 @@ class Hash(unittest.TestCase):
         self.assertFalse(bl.cambiado_desde_publicacion(h))
         h["titulo"] = "Otro título"
         self.assertTrue(bl.cambiado_desde_publicacion(h))
+
+
+class Tag(unittest.TestCase):
+    def test_tag_en_minuscula(self):  # code-review PR 4603
+        self.assertEqual(bl.tag_backlog("US-07"), "backlog-us-07")
+        self.assertEqual(bl.tag_backlog("EP-01"), "backlog-ep-01")
 
 
 class Fuente(unittest.TestCase):

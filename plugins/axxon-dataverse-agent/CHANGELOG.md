@@ -10,6 +10,10 @@
   - `scripts/sync_referencias.py`: copia también scripts (encabezado `#`, destino
     `skills/<skill>/scripts/`, omite skills que no existen, `--check` controla que compilen) y lee
     los originales del repo del propio script, así que funciona desde un worktree.
+  - Correcciones de la revisión (PR 4603): `ado_id` no acepta `true`; una Épica no puede quedar
+    `reemplazada`; `reemplaza` se valida como lista de ids de candidatas; `tag_backlog()` arma el tag
+    en minúscula; con `--raiz` explícito, la copia del contrato va a esa raíz; strategize recibe la
+    copia del contrato. 28 tests.
 
 ## v0.13.6 (2026-12-02)
 

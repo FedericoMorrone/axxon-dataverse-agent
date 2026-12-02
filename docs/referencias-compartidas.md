@@ -29,7 +29,7 @@ una skill de delivery-suite no puede leer un archivo de axxon-dataverse-agent.
 
 | Original | Copia | Plugins |
 |---|---|---|
-| `docs/ado-contract.md` | `references/ado-contract.md` | agent, architect, delivery, sprint0 |
+| `docs/ado-contract.md` | `references/ado-contract.md` | agent, architect, delivery, sprint0, strategize |
 | `docs/prerequisites-ado-mcp-server.md` | `references/ado-mcp-setup.md` | delivery, strategize |
 | `scripts/backlog_local.py` | `skills/<skill>/scripts/backlog_local.py` | strategize (`backlog-seeder`), sprint0 (`backlog-refiner`, `backlog-publisher`) |
 
