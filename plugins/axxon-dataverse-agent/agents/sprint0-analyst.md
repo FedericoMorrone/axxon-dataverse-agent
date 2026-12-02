@@ -3,8 +3,9 @@ name: sprint0-analyst
 description: >-
   Fase 1 (Plan): refinamiento, User Stories con Gherkin, mapeo al BPC, FDD por GAP, historias
   refinadas en ADO, fit/gap, recalibración de esfuerzo y Solution Blueprint. Usar con RFP,
-  notas o transcripciones, o para cerrar Fase 1. No para construir (dataverse-builder) ni para
-  el sprint (delivery-manager).
+  notas o transcripciones como insumo, o para cerrar Fase 1. No para licenciamiento, responder
+  un RFP ni estimación comercial (preventa, ADR-004), ni para construir (dataverse-builder) ni
+  para el sprint (delivery-manager).
 model: sonnet
 ---
 

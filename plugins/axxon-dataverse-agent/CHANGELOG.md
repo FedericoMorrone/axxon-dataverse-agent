@@ -1,5 +1,17 @@
 # Changelog — Axxon Dataverse Agent
 
+## v0.13.4 (2026-12-02)
+
+- **`sprint0-analyst` recupera la exclusión de preventa (AB#45564).** Al acortar la descripción en
+  0.13.2 se había perdido: ahora dice explícitamente que no es para licenciamiento, responder un RFP
+  ni estimación comercial (ADR-004). El RFP sigue valiendo como insumo para el análisis.
+- **Contrato ADO §9 con fuente verificada (AB#45560).** Tipo de requerimiento y campo de esfuerzo de
+  los 4 procesos verificados con la API de procesos de Azure DevOps; Basic → Issue / Effort deja de
+  estar marcado como "a verificar". Copias regeneradas en los plugins.
+- Repo: `scripts/check_descripciones.py` (AB#45566) — chequeo previo a un release: falla si alguna
+  descripción de `plugin.json` o `marketplace.json` de los 5 repos supera 500 caracteres (límite
+  observado: 614 no se pudo guardar, 492 sí).
+
 ## v0.13.3 (2026-11-30)
 
 - **Referencias empaquetadas (AB#45558).** Lo que se instala de un plugin es solo su carpeta
