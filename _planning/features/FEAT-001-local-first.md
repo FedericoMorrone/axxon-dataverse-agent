@@ -9,7 +9,7 @@
 | ado | pendiente |
 | relación | Resuelve AB#45443, AB#45568 y AB#45571. Define el formato que usan los tickets AB#45570 (formato de Historia) y AB#45577 (FDD desde Historias). Fuera de alcance: migrar a MCP la lectura de ADO de sprint0 (ticket aparte). |
 | momento | Hay proyectos arrancando sin el ADO del cliente (AB#45568): sin esto, el backlog de Fase 0/1 queda en el chat o se rehace a mano. |
-| grill | pendiente |
+| grill | 2026-12-02T12:08:13-03:00 |
 
 ## Contexto — medido el 2026-12-02, no supuesto
 
