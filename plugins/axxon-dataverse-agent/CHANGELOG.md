@@ -1,5 +1,16 @@
 # Changelog — Axxon Dataverse Agent
 
+## v0.13.7 (2026-12-02)
+
+- **Backlog local: esquema, `backlog_local.py` y contrato (FEAT-001 T-1, AB#45961).**
+  - `scripts/backlog_local.py` (nuevo): lee, valida, guarda y regenera la vista del backlog local
+    (`.d365-backlog/backlog.json` + `backlog.md`), hash de contenido por ítem y la regla de la fuente
+    del backlog. 23 tests en `scripts/test_backlog_local.py`.
+  - Contrato ADO v1.1: tags `fase0-peso-{n}` y `backlog-{id local}` en §3, y §10 «Backlog local».
+  - `scripts/sync_referencias.py`: copia también scripts (encabezado `#`, destino
+    `skills/<skill>/scripts/`, omite skills que no existen, `--check` controla que compilen) y lee
+    los originales del repo del propio script, así que funciona desde un worktree.
+
 ## v0.13.6 (2026-12-02)
 
 - **Suscripción de Azure `N/A` (AB#45574).** Un proyecto sin Azure declara `- N/A` en
