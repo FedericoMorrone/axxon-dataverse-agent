@@ -6,7 +6,7 @@
 | status | approved |
 | decisor | Federico Morrone |
 | tshirt | L — cambia skills en 3 repos (agent, strategize, sprint0), regenera copias del contrato en 5, y suma una skill nueva con su script de publicación |
-| ado | Feature AB#45958 · plan AB#45957 |
+| ado | Feature AB#45958 · plan AB#45957 · Ola 0 publicada: T-1 AB#45961 |
 | relación | Resuelve AB#45443, AB#45568 y AB#45571. Define el formato que usan los tickets AB#45570 (formato de Historia) y AB#45577 (FDD desde Historias). Fuera de alcance: migrar a MCP la lectura de ADO de sprint0 (ticket aparte). |
 | momento | Hay proyectos arrancando sin el ADO del cliente (AB#45568): sin esto, el backlog de Fase 0/1 queda en el chat o se rehace a mano. |
 | grill | 2026-12-02T12:08:13-03:00 |
@@ -131,7 +131,7 @@ a medir lo mismo.
 
 ### Ola 0 — Pieza común · 1 ticket
 
-- **T-1 — Esquema del backlog local, `backlog_local.py` y contrato.**
+- **T-1 — Esquema del backlog local, `backlog_local.py` y contrato.** (AB#45961)
   - `AG/docs/ado-contract.md`: sección nueva «Backlog local» (archivos `.d365-backlog/`, esquema,
     estados `borrador` / `reemplazada` / `publicada`, regla de la fuente automática, publicación,
     solo lectura después de publicar, tag `backlog-<id local>`) y el tag `fase0-peso-{n}` en §3.
@@ -164,7 +164,7 @@ a medir lo mismo.
 - **T-3 — `d365-requirements-analyst`: criterios Dado/Cuando/Entonces y Historias en el backlog
   local.** `S0/d365-requirements-analyst/SKILL.md`: formato de criterios en bloque (con «Y»); con
   fuente local, las Historias reales se guardan en el backlog local (tipo `real`, con su Épica y
-  `gap_id` si hay). Resuelve AB#45570. Nivel: `codigo`. Doc de usuario: ninguna (la skill es la
+  `gap_id` si hay). Resuelve la US 45570 (ya existe). Nivel: `codigo`. Doc de usuario: ninguna (la skill es la
   doc). *Mutación:* el caso de eval (d) de T-6 da un criterio en una línea GIVEN/WHEN/THEN.
 - **T-4 — `backlog-refiner` lee y refina sobre el backlog local.** `S0/backlog-refiner/SKILL.md` y
   `scripts/refine_epic.py`: con fuente local, toma las Historias del backlog local, marca las
@@ -196,7 +196,7 @@ a medir lo mismo.
   huérfanos si una publicación se corta. Vista previa y OK antes de escribir. Tests en
   `scripts/test_publicar_backlog.py`, incluidos (c) republicar después de una publicación
   parcial no duplica y (e) un ítem publicado y editado en local no se sobrescribe. Resuelve
-  AB#45571. Nivel: hasta `seguridad`. Doc de usuario: `README.md` de sprint0. *Mutación:*
+  la US 45571 (ya existe). Nivel: hasta `seguridad`. Doc de usuario: `README.md` de sprint0. *Mutación:*
   después de registrar, una segunda corrida del plan da «crear» en vez de «sin cambios»; o un
   ítem publicado y editado en local no sale «bloqueado».
 
@@ -219,7 +219,7 @@ Fase 1 → 2 lo exige).
   (SKILL.md y `scripts/fetch_epic_context.py`). La vía ADO no cambia. Nivel: hasta `seguridad`.
   Doc de usuario: ninguna. *Mutación:* sin ADO, el área 6 sale «requiere intervención humana»
   aunque el backlog local tenga Historias.
-- **T-10 — `fdd-builder` toma las Historias del backlog local por `gap_id`.** Es AB#45577.
+- **T-10 — `fdd-builder` toma las Historias del backlog local por `gap_id`.** Es la US 45577 (ya existe).
   `S0/fdd-builder/` (SKILL.md y `scripts/build_fdd_html.py`): arma el diccionario del FDD con las
   Historias reales que comparten `gap_id`. Nivel: hasta `seguridad`. Doc de usuario:
   `references/secciones_guia.md`. *Mutación:* una Historia con otro `gap_id` aparece en el FDD.
