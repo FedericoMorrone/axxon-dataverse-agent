@@ -6,7 +6,7 @@
 | status | approved |
 | decisor | Federico Morrone |
 | tshirt | L — cambia skills en 3 repos (agent, strategize, sprint0), regenera copias del contrato en 5, y suma una skill nueva con su script de publicación |
-| ado | Feature AB#45958 · plan AB#45957 · Ola 0 publicada: T-1 AB#45961 |
+| ado | Feature AB#45958 · plan AB#45957 · Ola 0: T-1 AB#45961 (cerrado) · Ola 1 publicada: T-2 AB#45995, T-3 AB#45996, T-4 AB#45997, T-5 AB#45998, T-6 AB#45999 |
 | relación | Resuelve AB#45443, AB#45568 y AB#45571. Define el formato que usan los tickets AB#45570 (formato de Historia) y AB#45577 (FDD desde Historias). Fuera de alcance: migrar a MCP la lectura de ADO de sprint0 (ticket aparte). |
 | momento | Hay proyectos arrancando sin el ADO del cliente (AB#45568): sin esto, el backlog de Fase 0/1 queda en el chat o se rehace a mano. |
 | grill | 2026-12-02T12:08:13-03:00 |
@@ -152,7 +152,7 @@ a medir lo mismo.
 
 ### Ola 1 — Trabajar sin ADO · 5 tickets
 
-- **T-2 — `backlog-seeder` escribe el backlog local.** *Tracer bullet.* `ST/backlog-seeder/SKILL.md`
+- **T-2 — `backlog-seeder` escribe el backlog local.** (AB#45995) *Tracer bullet.* `ST/backlog-seeder/SKILL.md`
   y `scripts/plan_backlog.py`: con fuente local, el plan se guarda como Épicas (con peso de
   Fase 0) y candidatas en `.d365-backlog/backlog.json` y se regenera la vista; con fuente ADO,
   sin cambios, salvo que si hay un backlog local con ítems sin publicar ofrece
@@ -162,24 +162,24 @@ a medir lo mismo.
   veces duplica las Épicas; o con ítems pendientes y ADO disponible crea en ADO sin la vista
   previa.
 - **T-3 — `d365-requirements-analyst`: criterios Dado/Cuando/Entonces y Historias en el backlog
-  local.** `S0/d365-requirements-analyst/SKILL.md`: formato de criterios en bloque (con «Y»); con
+  local.** (AB#45996) `S0/d365-requirements-analyst/SKILL.md`: formato de criterios en bloque (con «Y»); con
   fuente local, las Historias reales se guardan en el backlog local (tipo `real`, con su Épica y
   `gap_id` si hay). Resuelve la US 45570 (ya existe). Nivel: `codigo`. Doc de usuario: ninguna (la skill es la
   doc). *Mutación:* el caso de eval (d) de T-6 da un criterio en una línea GIVEN/WHEN/THEN.
-- **T-4 — `backlog-refiner` lee y refina sobre el backlog local.** `S0/backlog-refiner/SKILL.md` y
+- **T-4 — `backlog-refiner` lee y refina sobre el backlog local.** (AB#45997) `S0/backlog-refiner/SKILL.md` y
   `scripts/refine_epic.py`: con fuente local, toma las Historias del backlog local, marca las
   candidatas no publicadas como `reemplazada` y no consulta ADO (tampoco en `--dry-run`); con
   fuente ADO, arma el texto de los criterios desde la estructura y, si hay ítems locales sin
   publicar, ofrece `backlog-publisher` antes de seguir. Nivel: hasta `seguridad`. Doc de
   usuario: ninguna. *Mutación:* refinar en local deja candidatas en `borrador` o llama a
   `AdoClient`; o con ítems pendientes y ADO disponible escribe en ADO sin la vista previa.
-- **T-5 — Orquestador: carpeta y registro del cambio de fuente.**
+- **T-5 — Orquestador: carpeta y registro del cambio de fuente.** (AB#45998)
   `AG/plugins/axxon-dataverse-agent/skills/axxon-orchestrator/SKILL.md`: `.d365-backlog/` en la
   estructura de archivos, y registrar en el log de fase cada vez que una skill cae a local. La
   regla de la fuente vive en `fuente_backlog()` (T-1) y en una frase de cada skill. Nivel:
   `codigo`. Doc de usuario: ninguna. *Mutación:* el caso de eval (b) de T-6 cae a local sin
   avisarlo ni registrarlo.
-- **T-6 — Casos de eval de comportamiento.** `evals/casos/` en strategize y en sprint0, con el
+- **T-6 — Casos de eval de comportamiento.** (AB#45999) `evals/casos/` en strategize y en sprint0, con el
   formato de `referencia/evals.md` del método: (a) sin ADO, el seeder escribe en local y lo
   avisa; (b) MCP caído a mitad de Fase 1, la skill cae a local y lo dice; (d) el analyst produce
   criterios Dado/Cuando/Entonces. Nivel: `docs`. Doc de usuario: ninguna. *Mutación:* revertir
